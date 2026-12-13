@@ -82,8 +82,24 @@ Zatrzymanie serwera Ctrl-C
 
 ### Budowanie z dockerfile
 
+Token GitHub jest przekazywany do budowania jako sekret BuildKit, więc nie zostaje w obrazie ani w jego historii. Ustaw go w zmiennej środowiskowej `NUGET_TOKEN`:
+
 ```bash
-docker build --build-arg PAT_TOKEN=TUTAJ_PAT_TOKEN . -t mcp-ksef
+export NUGET_TOKEN=TUTAJ_PAT_TOKEN
+docker build --secret id=nuget_token,env=NUGET_TOKEN . -t mcp-ksef
+```
+
+W PowerShell:
+
+```powershell
+$env:NUGET_TOKEN = "TUTAJ_PAT_TOKEN"
+docker build --secret id=nuget_token,env=NUGET_TOKEN . -t mcp-ksef
+```
+
+Ta sama zmienna jest potrzebna dla pliku `compose_with_build.yaml`:
+
+```bash
+docker compose -f compose_with_build.yaml up --build
 ```
 
 gdzie

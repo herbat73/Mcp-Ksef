@@ -1,8 +1,7 @@
 FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:9.0-alpine AS build
 
-ARG PAT_TOKEN
-# Add Cirf NuGet server here
-RUN dotnet nuget add source "https://nuget.pkg.github.com/CIRFMF/index.json" --name github-cirf --username token --password ${PAT_TOKEN} --store-password-in-clear-text
+# Add Cirf NuGet server here (no credentials: they are passed as a BuildKit secret to the publish step only)
+RUN dotnet nuget add source "https://nuget.pkg.github.com/CIRFMF/index.json" --name cirf
 
 COPY ./Shared /source/Shared
 COPY ./Mcp-Ksef.HybridApp /source/Mcp-Ksef.HybridApp
@@ -10,7 +9,10 @@ COPY ./Mcp-Ksef.HybridApp /source/Mcp-Ksef.HybridApp
 WORKDIR /source/Mcp-Ksef.HybridApp
 
 ARG TARGETARCH
-RUN case "$TARGETARCH" in \
+# NuGet reads the credential from NuGetPackageSourceCredentials_<source name>, so it is never written to the image.
+RUN --mount=type=secret,id=nuget_token,required=true \
+    export NuGetPackageSourceCredentials_cirf="Username=token;Password=$(cat /run/secrets/nuget_token)" && \
+    case "$TARGETARCH" in \
       "amd64") RID="linux-musl-x64" ;; \
       "arm64") RID="linux-musl-arm64" ;; \
       *) RID="linux-musl-x64" ;; \
