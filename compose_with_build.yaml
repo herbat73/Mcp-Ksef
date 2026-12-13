@@ -4,8 +4,8 @@
     build:
       context: .
       dockerfile: Dockerfile
-      args:
-        PAT_TOKEN: TUTAJ_PAT_TOKEN
+      secrets:
+        - nuget_token
     container_name: mcp-ksef-container
     command: --http --use-ksef-production
     ports:
@@ -13,3 +13,8 @@
     environment:
       - KSEF_TOKEN=Tutaj_Wklej_Token_KSeF
       - KSEF_VATID=Tutaj_Wpisz_Numer_Vat_Swojej_firmy
+
+# Token GitHub do pakietów NuGet, czytany ze zmiennej środowiskowej NUGET_TOKEN
+secrets:
+  nuget_token:
+    environment: NUGET_TOKEN

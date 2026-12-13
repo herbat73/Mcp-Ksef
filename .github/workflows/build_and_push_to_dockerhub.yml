@@ -30,10 +30,20 @@ jobs:
         run: | 
           echo "Release Tag: ${{ github.event.release.tag_name }}"
       
+      # The runner ships with SDKs and images this job does not use: the app is built inside Docker
+      - name: Free disk space
+        run: |
+          df -h /
+          docker system prune --all --force --volumes
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+
       # Build the Docker image
       - name: Build Docker image
+        env:
+          NUGET_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          docker build --build-arg PAT_TOKEN=${{ secrets.GITHUB_TOKEN }} --build-arg APP_VERSION=${{ github.event.release.tag_name }} . --file Dockerfile --tag herbat73/mcp-ksef:${{ github.event.release.tag_name }}
+          docker build --secret id=nuget_token,env=NUGET_TOKEN --build-arg APP_VERSION=${{ github.event.release.tag_name }} . --file Dockerfile --tag herbat73/mcp-ksef:${{ github.event.release.tag_name }}
           docker tag herbat73/mcp-ksef:${{ github.event.release.tag_name }} herbat73/mcp-ksef:latest
       
       # Push the Docker image to GitHub Container Registry
