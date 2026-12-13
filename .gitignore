@@ -404,3 +404,9 @@ FodyWeavers.xsd
 
 # local launch Settings
 launchSettings.json
+
+# Agent pipeline: run-time files
+.ai/tmp/
+.ai/qa/artifacts_*/
+.ai/qa/test-env.json
+.ai/qa/test-env.env
