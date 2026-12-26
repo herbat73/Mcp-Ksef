@@ -15,6 +15,7 @@ public class UserSecretsHelperTest : IDisposable
         EnvironmentConsts.KsefCertificateFile,
         EnvironmentConsts.KsefPrivateKeyFile,
         EnvironmentConsts.KsefPrivateKeyPassword,
+        EnvironmentConsts.McpApiKey,
         "DOTNET_ENVIRONMENT",
         "ASPNETCORE_ENVIRONMENT"
     ];
@@ -59,6 +60,14 @@ public class UserSecretsHelperTest : IDisposable
         Assert.Equal("1234567890", Environment.GetEnvironmentVariable(EnvironmentConsts.VatId));
         Assert.Equal("secret", Environment.GetEnvironmentVariable(EnvironmentConsts.KsefPrivateKeyPassword));
         Assert.Equal([EnvironmentConsts.VatId, EnvironmentConsts.KsefPrivateKeyPassword], copied);
+    }
+
+    [Fact]
+    public void CopyKsefSettingsToEnvironment_CopiesMcpApiKey()
+    {
+        UserSecretsHelper.CopyKsefSettingsToEnvironment(Config(new() { [EnvironmentConsts.McpApiKey] = "key" }));
+
+        Assert.Equal("key", Environment.GetEnvironmentVariable(EnvironmentConsts.McpApiKey));
     }
 
     [Fact]

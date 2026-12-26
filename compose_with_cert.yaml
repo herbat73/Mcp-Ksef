@@ -5,9 +5,10 @@
     volumes:
       - "C:/Users/aadam/Projects/Certs:/etc/certs:ro"
     ports:
-      - 8080:8080
+      - "127.0.0.1:8080:8080"
     command: --http --use-ksef-production
     environment:
+      - MCP_API_KEY=${MCP_API_KEY:?Ustaw MCP_API_KEY w pliku .env}
       - KSEF_CERTIFICATE_FILE=/etc/certs/Cert3.crt
       - KSEF_PRIVATE_KEY_FILE=/etc/certs/Cert3.key
       - KSEF_PRIVATE_KEY_PASSWORD=Tutaj_haslo_do_klucza_prywatnego

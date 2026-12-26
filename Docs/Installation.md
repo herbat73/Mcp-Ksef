@@ -55,22 +55,34 @@ Ustaw zmienne środowiskowe potrzebne do dostępu do KSeF
 lub
 - `KSEF_TOKEN`: - token KSeF wygenerowany w systemie KsEF (dla wybranego systemu Test lub Produkcja).
 
+Tryb `--http` używa dodatkowo:
+
+- `MCP_API_KEY`: - klucz dostępu do serwera MCP (wymagany), zobacz [jak go wygenerować](RunAsDocker.md#klucz-dostępu-mcp_api_key)
+- `AllowedHosts`: - nazwy hostów, pod którymi serwer przyjmuje żądania (domyślnie `localhost;127.0.0.1;[::1]`)
+
+Przy uruchamianiu z kodu w środowisku Development klucz i ustawienia KSeF można zapisać w user secrets zamiast podawać je w poleceniu:
+
+```bash
+dotnet user-secrets set MCP_API_KEY "tutaj klucz dostępu" --project ./Mcp-Ksef.HybridApp
+```
+
 Z tymi parametrami możesz użyć serwera MCP w trybie HTTP strumieniowym z dostępem do systemu produkcyjnego (https://api.ksef.mf.gov.pl) jak:
 
 ```bash
-dotnet run -e KSEF_TOKEN='tutaj wklej token ksef' -e KSEF_VATID='Tutaj NIP firmy' --project ./Mcp-Ksef.HybridApp -- --http --use-ksef-production 
+dotnet run -e MCP_API_KEY='tutaj klucz dostępu' -e KSEF_TOKEN='tutaj wklej token ksef' -e KSEF_VATID='Tutaj NIP firmy' --project ./Mcp-Ksef.HybridApp -- --http --use-ksef-production 
 ```
 
 Serwer uruchomi się domyślnie nasłuchując na porcie 5280
 
 ```bash
+UWAGA: serwer HTTP udostępnia produkcyjne faktury KSeF każdemu, kto zna MCP_API_KEY. ...
 Starting MCP KSeF for VatId : Tutaj NIP firmy
-useProductionServer : True - KSeF API URL: https://api.ksef.mf.gov.pl used
+Serwer produkcyjny - KSeF API URL: https://api.ksef.mf.gov.pl
 ...
 Now listening on: http://localhost:5280
 ```
 
-Podobnie uruchomienie w trybie transportowym STDIO (--http) np. systemu testowego (nie wymaga parametru --use-ksef-production)
+Podobnie uruchomienie w trybie transportowym STDIO (bez --http) np. systemu testowego (nie wymaga parametru --use-ksef-production ani klucza MCP_API_KEY)
 
 ```bash
 dotnet run -e KSEF_TOKEN='tutaj wklej token ksef' -e KSEF_VATID='Tutaj NIP firmy' --project ./Mcp-Ksef.HybridApp

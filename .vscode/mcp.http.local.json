@@ -1,8 +1,19 @@
 {
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "mcp-api-key",
+      "description": "MCP_API_KEY",
+      "password": true
+    }
+  ],
   "servers": {
     "mcp-ksef": {
       "type": "http",
-      "url": "http://localhost:5280/mcp"
+      "url": "http://localhost:5280/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:mcp-api-key}"
+      }
     }
   }
 }

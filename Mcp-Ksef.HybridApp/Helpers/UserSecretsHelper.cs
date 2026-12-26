@@ -18,7 +18,8 @@ public static class UserSecretsHelper
         EnvironmentConsts.UseKsefProduction,
         EnvironmentConsts.KsefCertificateFile,
         EnvironmentConsts.KsefPrivateKeyFile,
-        EnvironmentConsts.KsefPrivateKeyPassword
+        EnvironmentConsts.KsefPrivateKeyPassword,
+        EnvironmentConsts.McpApiKey
     ];
 
     /// <summary>

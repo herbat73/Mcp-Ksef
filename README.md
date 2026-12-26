@@ -13,7 +13,17 @@ Połączenie do KSeF wymaga wygenerowania tokenu lub certyfikatu. Obie metody s�
 
 **Serwer MCP w rozwoju. Na razie działa tylko pobieranie faktur. Będą dodawane nowe funkcje.**
 
-Spis treści
+## Bezpieczeństwo
+
+Serwer korzysta z Twoich uprawnień do KSeF, więc każdy, kto może wywołać jego narzędzia, może czytać faktury Twojej firmy.
+
+- Tryb HTTP (`--http`) wymaga klucza dostępu `MCP_API_KEY`. Zobacz [jak go wygenerować i ustawić](Docs/RunAsDocker.md#klucz-dostępu-mcp_api_key).
+- Tryb STDIO (domyślny) nie otwiera portu i nie używa klucza.
+- Nie wystawiaj portu serwera bezpośrednio do sieci. Zobacz [dostęp z innych komputerów](Docs/RunAsDocker.md#dostęp-z-innych-komputerów).
+
+**Aktualizujesz serwer działający w trybie HTTP?** Zobacz [co trzeba zmienić](Docs/RunAsDocker.md#aktualizacja-z-wersji-bez-klucza).
+
+## Spis treści
 
 * [Jak uruchomić jako Docker](Docs/RunAsDocker.md)
 * [Jak uruchomić klienta Visual Studio Code](Docs/HowToRun.md)

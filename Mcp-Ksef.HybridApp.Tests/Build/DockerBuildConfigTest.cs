@@ -38,6 +38,21 @@ public class DockerBuildConfigTest
         Assert.True(prune >= 0 && prune < build, "Docker resources must be pruned before the image is built.");
     }
 
+    [Theory]
+    [InlineData("compose.yaml")]
+    [InlineData("compose_with_build.yaml")]
+    [InlineData("compose_with_cert.yaml")]
+    [InlineData("Docs/RunAsDocker.md")]
+    [InlineData("Docs/HowToRun.md")]
+    public void DockerExamples_PublishOnLoopbackAndSetApiKey(string path)
+    {
+        var content = ReadRepositoryFile(path);
+
+        Assert.Contains("127.0.0.1:8080:8080", content);
+        Assert.DoesNotMatch(@"(?m)^\s*(- ""?8080:8080|docker run .*-p 8080:8080)", content);
+        Assert.Contains("MCP_API_KEY", content);
+    }
+
     private static string ReadRepositoryFile(string path)
     {
         var directory = new DirectoryInfo(AppContext.BaseDirectory);

@@ -1,10 +1,30 @@
 ﻿using Shared.Consts;
+using Shared.Security;
 
 namespace McpKsef.HybridApp.Helpers;
 
 // Messages go to stderr: in stdio mode stdout is the MCP JSON-RPC channel.
 public static class RunInfoHelper
 {
+    /// <summary>
+    /// Checks the settings that protect the HTTP transport and warns when it exposes production data.
+    /// </summary>
+    /// <returns>False when the HTTP server must not start.</returns>
+    public static bool CheckHttpAccess(string? apiKey, bool useProductionServer)
+    {
+        if (HttpAccess.GetApiKeyError(apiKey) is { } error)
+        {
+            Console.Error.WriteLine(error);
+            return false;
+        }
+
+        if (useProductionServer)
+        {
+            Console.Error.WriteLine($"UWAGA: serwer HTTP udostępnia produkcyjne faktury KSeF każdemu, kto zna {EnvironmentConsts.McpApiKey}. Nie wystawiaj portu poza localhost bez reverse proxy z HTTPS.");
+        }
+        return true;
+    }
+
     public static InfoHelperResultVo CheckEnvironmentConsts()
     {
         var result = new InfoHelperResultVo();

@@ -33,7 +33,7 @@ public class HostApplicationBuilderExtensionsTest
         var webBuilder = WebApplication.CreateBuilder([]);
         IHostApplicationBuilder builder = webBuilder;
 
-        var app = builder.BuildApp(true);
+        var app = builder.BuildApp(true, new string('k', 32));
 
         Assert.NotNull(app);
     }
@@ -55,7 +55,7 @@ public class HostApplicationBuilderExtensionsTest
         var webBuilder = WebApplication.CreateBuilder([]);
         IHostApplicationBuilder builder = webBuilder;
 
-        var app = builder.BuildApp(true);
+        var app = builder.BuildApp(true, new string('k', 32));
 
         Assert.NotNull(app);
     }

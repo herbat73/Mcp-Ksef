@@ -10,14 +10,24 @@
 
 ![Cloud Desktop](../Images/CloudDesktopSettingsEditConfig.png)
 
-4. Następnie zmień plik konfiguracji claude_desktop_config.json zakładając ze uruchomiłeś MCP na porcie 5280 na
+4. Przygotuj [klucz dostępu `MCP_API_KEY`](RunAsDocker.md#klucz-dostępu-mcp_api_key), z którym uruchomiłeś serwer, i wpisz go w `AUTH_HEADER` po słowie `Bearer`. Plik będzie zawierał klucz, więc go nie udostępniaj.
+
+   Następnie zmień plik konfiguracji claude_desktop_config.json zakładając ze uruchomiłeś MCP na porcie 5280 na
 
 ```json
 {
   "mcpServers": {
     "my-server": {
       "command": "npx",
-      "args": ["mcp-remote", "http://localhost:5280/mcp"]
+      "args": [
+        "mcp-remote",
+        "http://localhost:5280/mcp",
+        "--header",
+        "Authorization:${AUTH_HEADER}"
+      ],
+      "env": {
+        "AUTH_HEADER": "Bearer tutaj_twój_MCP_API_KEY"
+      }
     }
   }
 }
@@ -32,8 +42,13 @@ lub jako Docker na 8080 zmieniając wartość na
       "command": "npx",
       "args": [
         "mcp-remote",
-        "http://localhost:8080/mcp"
-      ]
+        "http://localhost:8080/mcp",
+        "--header",
+        "Authorization:${AUTH_HEADER}"
+      ],
+      "env": {
+        "AUTH_HEADER": "Bearer tutaj_twój_MCP_API_KEY"
+      }
     }
   }
 }

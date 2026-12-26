@@ -41,6 +41,12 @@ public class EnvironmentConstsTest
     }
 
     [Fact]
+    public void McpApiKeyConstant_HasCorrectValue()
+    {
+        Assert.Equal("MCP_API_KEY", EnvironmentConsts.McpApiKey);
+    }
+
+    [Fact]
     public void AllConstantsAreNonEmpty()
     {
         Assert.NotEmpty(EnvironmentConsts.KsefToken);
@@ -61,7 +67,8 @@ public class EnvironmentConstsTest
             EnvironmentConsts.UseKsefProduction,
             EnvironmentConsts.KsefCertificateFile,
             EnvironmentConsts.KsefPrivateKeyFile,
-            EnvironmentConsts.KsefPrivateKeyPassword
+            EnvironmentConsts.KsefPrivateKeyPassword,
+            EnvironmentConsts.McpApiKey
         };
 
         Assert.Equal(constants.Length, constants.Distinct().Count());

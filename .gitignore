@@ -405,6 +405,9 @@ FodyWeavers.xsd
 # local launch Settings
 launchSettings.json
 
+# Local secrets for docker compose
+.env
+
 # Agent pipeline: run-time files
 .ai/tmp/
 .ai/qa/artifacts_*/

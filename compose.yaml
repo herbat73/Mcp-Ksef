@@ -3,8 +3,9 @@
     image: herbat73/mcp-ksef:latest
     container_name: mcp-ksef-container
     ports:
-      - 8080:8080
+      - "127.0.0.1:8080:8080"
     command: --http --use-ksef-production
     environment:
+      - MCP_API_KEY=${MCP_API_KEY:?Ustaw MCP_API_KEY w pliku .env}
       - KSEF_TOKEN=Tutaj_Wklej_Token_KSeF
       - KSEF_VATID=Tutaj_Wpisz_Numer_Vat_Swojej_firmy
