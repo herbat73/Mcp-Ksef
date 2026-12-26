@@ -60,3 +60,7 @@ Przykład użycia połączenia do KSeF w kliencie Claude Desktop
 <p>
   <img src="./Images/pobierz_fakture_po_numerze_ksef.gif" alt="KSeF MCP na Claude Desktop " width="800">
 </p>
+
+## Podziękowania (Credits)
+
+Tejaswi Naidu (RankSaga Ltd)
