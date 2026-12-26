@@ -1,5 +1,7 @@
 ## Punkty (endpoints) dostępu serwera
 
+Wszystkie punkty oprócz `/health` wymagają nagłówka `Authorization: Bearer <MCP_API_KEY>`; bez niego serwer zwraca 401.
+
 - /info - endpoint informacyjny, powinien zwrócić jak
 
 `

@@ -13,6 +13,14 @@ UserSecretsHelper.LoadIntoEnvironmentIfDevelopment(typeof(Program).Assembly, use
 
 if (!RunInfoHelper.CheckEnvironmentConsts().IsValid) return;
 
+var apiKey = Environment.GetEnvironmentVariable(EnvironmentConsts.McpApiKey);
+if (useStreamableHttp &&
+    !RunInfoHelper.CheckHttpAccess(apiKey, AppSettings.UseProductionServer(Environment.GetEnvironmentVariables(), args)))
+{
+    Environment.ExitCode = 1;
+    return;
+}
+
 // Startup messages go to stderr: in stdio mode stdout is the MCP JSON-RPC channel.
 Console.Error.WriteLine($"Starting {AppConsts.AppName} for VatId : {Environment.GetEnvironmentVariable(EnvironmentConsts.VatId)}");
 
@@ -45,7 +53,7 @@ builder.Services.AddCryptographyClient();
 builder.Services.AddSingleton<AuthenticationResponse>();
 builder.Services.AddScoped<IKsefAuthorizationService, KsefAuthorizationService>();
 
-var app = builder.BuildApp(useStreamableHttp);
+var app = builder.BuildApp(useStreamableHttp, apiKey);
 
 if (useStreamableHttp)
 {

@@ -55,10 +55,14 @@ Ustaw zmienne środowiskowe potrzebne do dostępu do KSeF
 lub
 - `KSEF_TOKEN`: - token KSeF wygenerowany w systemie KsEF (dla wybranego systemu Test lub Produkcja).
 
+Tryb `--http` wymaga dodatkowo:
+
+- `MCP_API_KEY`: - klucz dostępu do serwera MCP, zobacz [jak go wygenerować](RunAsDocker.md#klucz-dostępu-mcp_api_key)
+
 Z tymi parametrami możesz użyć serwera MCP w trybie HTTP strumieniowym z dostępem do systemu produkcyjnego (https://api.ksef.mf.gov.pl) jak:
 
 ```bash
-dotnet run -e KSEF_TOKEN='tutaj wklej token ksef' -e KSEF_VATID='Tutaj NIP firmy' --project ./Mcp-Ksef.HybridApp -- --http --use-ksef-production 
+dotnet run -e MCP_API_KEY='tutaj klucz dostępu' -e KSEF_TOKEN='tutaj wklej token ksef' -e KSEF_VATID='Tutaj NIP firmy' --project ./Mcp-Ksef.HybridApp -- --http --use-ksef-production 
 ```
 
 Serwer uruchomi się domyślnie nasłuchując na porcie 5280

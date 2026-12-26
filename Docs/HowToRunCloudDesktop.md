@@ -17,7 +17,15 @@
   "mcpServers": {
     "my-server": {
       "command": "npx",
-      "args": ["mcp-remote", "http://localhost:5280/mcp"]
+      "args": [
+        "mcp-remote",
+        "http://localhost:5280/mcp",
+        "--header",
+        "Authorization:${AUTH_HEADER}"
+      ],
+      "env": {
+        "AUTH_HEADER": "Bearer tutaj_twój_MCP_API_KEY"
+      }
     }
   }
 }
@@ -32,8 +40,13 @@ lub jako Docker na 8080 zmieniając wartość na
       "command": "npx",
       "args": [
         "mcp-remote",
-        "http://localhost:8080/mcp"
-      ]
+        "http://localhost:8080/mcp",
+        "--header",
+        "Authorization:${AUTH_HEADER}"
+      ],
+      "env": {
+        "AUTH_HEADER": "Bearer tutaj_twój_MCP_API_KEY"
+      }
     }
   }
 }

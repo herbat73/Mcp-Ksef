@@ -11,16 +11,17 @@ Wymaga wcześniejsz instalacji [Docker](https://www.docker.com/) na komputerze n
 - system testowy KSeF
 
 ```bash
-docker run -e KSEF_TOKEN="tutaj twój token ksef" -e KSEF_VATID="tutaj wpisz number nip" -p 8080:8080 herbat73/mcp-ksef:latest --http
+docker run -e MCP_API_KEY="tutaj twój klucz dostępu" -e KSEF_TOKEN="tutaj twój token ksef" -e KSEF_VATID="tutaj wpisz number nip" -p 127.0.0.1:8080:8080 herbat73/mcp-ksef:latest --http
 ```
 - system produkcyjny KSeF
 
 ```bash
-docker run -e KSEF_TOKEN="tutaj twój token ksef" -e KSEF_VATID="tutaj wpisz number nip" -p 8080:8080 herbat73/mcp-ksef:latest --http --use-ksef-production 
+docker run -e MCP_API_KEY="tutaj twój klucz dostępu" -e KSEF_TOKEN="tutaj twój token ksef" -e KSEF_VATID="tutaj wpisz number nip" -p 127.0.0.1:8080:8080 herbat73/mcp-ksef:latest --http --use-ksef-production 
 ```
 
 ### Parametry
 
+- `MCP_API_KEY`: - klucz dostępu do serwera MCP, wymagany w trybie `--http`
 - `KSEF_VATID`: - NIP firmy dla której chcesz użyć systemu KsEF
 - `KSEF_CERTIFICATE_FILE`: - ścieżka do certyfikatu KSeF
 - `KSEF_PRIVATE_KEY_FILE`: - ścieżka do klucz prywatnego wygenerowanego w systemie KSeF
@@ -34,6 +35,38 @@ docker run -e KSEF_TOKEN="tutaj twój token ksef" -e KSEF_VATID="tutaj wpisz num
 
 **--use-ksef-production** - tryb produkcujny systemu KsEF (bez przełącznika podłącza się do systemu testowego KSeF)
 
+## Klucz dostępu MCP_API_KEY
+
+W trybie `--http` serwer udostępnia faktury Twojej firmy, dlatego wymaga klucza dostępu i bez niego się nie uruchomi. Klucz musi mieć co najmniej 32 znaki, wygeneruj go np. tak:
+
+```bash
+openssl rand -hex 32
+```
+
+lub w PowerShell:
+
+```powershell
+[guid]::NewGuid().ToString("N") + [guid]::NewGuid().ToString("N")
+```
+
+Klient MCP musi wysyłać klucz w nagłówku `Authorization: Bearer <klucz>`, zobacz [konfigurację klienta](HowToRun.md).
+
+Dla docker-compose zapisz klucz w pliku `.env` obok pliku compose (plik jest ignorowany przez git):
+
+```bash
+MCP_API_KEY=tutaj_wygenerowany_klucz
+```
+
+### Dostęp z innych komputerów
+
+Przykłady publikują port tylko na `127.0.0.1`, więc serwer jest dostępny wyłącznie z tego komputera. Zapis `-p 8080:8080` otworzyłby go dla całej sieci, a klucz i faktury byłyby przesyłane bez szyfrowania. Jeśli potrzebujesz dostępu zdalnego, postaw przed serwerem reverse proxy z HTTPS.
+
+Serwer przyjmuje tylko żądania z nagłówkiem `Host` równym `localhost`, `127.0.0.1` lub `[::1]`; inne dostają odpowiedź 400. Własną nazwę dodaj zmienną środowiskową:
+
+```bash
+AllowedHosts="localhost;127.0.0.1;[::1];mcp.mojafirma.pl"
+```
+
 ## Uruchomienie z docker-compose
 
 Przykładowy plik jest tutaj [compose.yaml](../compose.yaml)
@@ -44,14 +77,15 @@ services:
     image: herbat73/mcp-ksef:latest
     container_name: mcp-ksef-container
     ports:
-      - 8080:8080
+      - "127.0.0.1:8080:8080"
     command: --http --use-ksef-production
     environment:
+      - MCP_API_KEY=${MCP_API_KEY:?Ustaw MCP_API_KEY w pliku .env}
       - KSEF_TOKEN=Tutaj_Wklej_Token_KSeF
       - KSEF_VATID=Tutaj_Wpisz_Numer_Vat_Swojej_firmy
 ```
 
-aby go uruchomić zmienć parametry KSEF_TOKEN oraz KSEF_VATID a następnie wpisz komendę 
+aby go uruchomić ustaw MCP_API_KEY w pliku `.env`, zmień parametry KSEF_TOKEN oraz KSEF_VATID a następnie wpisz komendę 
 
 ```bash
 docker-compose -f compose.yaml up -d
@@ -69,9 +103,10 @@ services:
     volumes:
       - "C:/Users/aadam/Projects/Certs:/etc/certs:ro"
     ports:
-      - 8080:8080
+      - "127.0.0.1:8080:8080"
     command: --http --use-ksef-production
     environment:
+      - MCP_API_KEY=${MCP_API_KEY:?Ustaw MCP_API_KEY w pliku .env}
       - KSEF_CERTIFICATE_FILE=/etc/certs/Cert3.crt
       - KSEF_PRIVATE_KEY_FILE=/etc/certs/Cert3.key
       - KSEF_PRIVATE_KEY_PASSWORD=Tutaj_haslo_do_klucza_prywatnego
@@ -84,7 +119,7 @@ Gdzie w tym przypadku
 - Cert3.crt - to nazwa pliku certyfikatu jaki został pobrany z KSeF
 - Cert3.key - to nazwa pliku klucza prywatnego jaki został użyty do generowania certyfikatu
 
-Zmodyfikuj parametry do swoich nazw ceryfikatu, kluczy, hasła, nip i wykonaj komendę
+Ustaw MCP_API_KEY w pliku `.env`, zmodyfikuj parametry do swoich nazw ceryfikatu, kluczy, hasła, nip i wykonaj komendę
 
 ```bash
  docker-compose -f compose_with_cert.yaml up -d

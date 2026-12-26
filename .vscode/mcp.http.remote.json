@@ -4,12 +4,21 @@
       "type": "promptString",
       "id": "acaapp-server-fqdn",
       "description": "Azure Container Apps FQDN"
+    },
+    {
+      "type": "promptString",
+      "id": "mcp-api-key",
+      "description": "MCP_API_KEY",
+      "password": true
     }
   ],
   "servers": {
     "mcp-ksef": {
       "type": "http",
-      "url": "https://${input:acaapp-server-fqdn}/mcp"
+      "url": "https://${input:acaapp-server-fqdn}/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:mcp-api-key}"
+      }
     }
   }
 }
