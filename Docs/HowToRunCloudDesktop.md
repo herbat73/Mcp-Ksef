@@ -10,7 +10,9 @@
 
 ![Cloud Desktop](../Images/CloudDesktopSettingsEditConfig.png)
 
-4. Następnie zmień plik konfiguracji claude_desktop_config.json zakładając ze uruchomiłeś MCP na porcie 5280 na
+4. Przygotuj [klucz dostępu `MCP_API_KEY`](RunAsDocker.md#klucz-dostępu-mcp_api_key), z którym uruchomiłeś serwer, i wpisz go w `AUTH_HEADER` po słowie `Bearer`. Plik będzie zawierał klucz, więc go nie udostępniaj.
+
+   Następnie zmień plik konfiguracji claude_desktop_config.json zakładając ze uruchomiłeś MCP na porcie 5280 na
 
 ```json
 {
